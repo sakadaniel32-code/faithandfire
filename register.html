@@ -196,7 +196,7 @@ form.addEventListener('submit',async e=>{
   if(!nights.length){errEl.textContent='Which night are you attending? Tick at least one.';errEl.style.display='block';return}
   if(ft===null||mem===null||jm===null||ch===null||wa===null){errEl.textContent='Please answer the Yes/No questions.';errEl.style.display='block';return}
   var testi=(form.testimony&&ty)?(form.testimony.value||'').trim():'';
-  var payload={full_name:name,phone:phone,email:email,nights_attending:nights,first_time:ft,is_member:mem,join_ministry:jm,join_channel:ch,whatsapp_group:wa,testimony:(testi||null),prayer_request:((form.prayer_request.value||'').trim()||null)};
+  var payload={full_name:name,phone:phone,email:email,source:'booth',nights_attending:nights,first_time:ft,is_member:mem,join_ministry:jm,join_channel:ch,whatsapp_group:wa,testimony:(testi||null),prayer_request:((form.prayer_request.value||'').trim()||null)};
   var btn=form.querySelector('button[type=submit]');
   btn.disabled=true;btn.textContent='Registering...';
   try{

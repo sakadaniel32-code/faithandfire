@@ -641,7 +641,7 @@ const SB_KEY='sb_publishable_-l_aiV-1dwtGWg9wmm3vig_72yl4HgL';
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const fd=new FormData(form);
-  const payload={full_name:(fd.get('name')||'').trim(),phone:(fd.get('phone')||'').trim(),whatsapp_group:fd.get('whatsapp_group')==='Yes',prayer_request:((fd.get('prayer_request')||'').trim()||null)};
+  const payload={full_name:(fd.get('name')||'').trim(),phone:(fd.get('phone')||'').trim(),source:'online',whatsapp_group:fd.get('whatsapp_group')==='Yes',prayer_request:((fd.get('prayer_request')||'').trim()||null)};
   const btn=form.querySelector('button[type=submit]');
   btn.disabled=true;btn.textContent='Registering...';
   const errEl=document.getElementById('regError');
