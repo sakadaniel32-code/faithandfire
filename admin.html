@@ -344,7 +344,7 @@ function renderFeed(){
   var el=$('feed');
   if(!REGS.length){el.innerHTML='<div class="row"><span class="empty">No registrations yet. New signups appear here the moment someone registers.</span></div>';return}
   el.innerHTML=REGS.slice(0,5).map(function(r){
-    return '<div class="row"><div class="who"><b>'+esc(r.full_name)+'</b>'+((r.source||'online')==='booth'?' <span style="font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e6480f;background:#fff1e8;border-radius:99px;padding:2px 8px;vertical-align:middle">Booth</span>':'')+'+(r.prayer_request?'<span>Prayer: '+esc(r.prayer_request.slice(0,60))+(r.prayer_request.length>60?'…':'')+'</span>':'')+'</div><span class="when">'+when(r.created_at)+'</span></div>';
+    return '<div class="row"><div class="who"><b>'+esc(r.full_name)+((r.source||'online')==='booth'?' <span style="font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e6480f;background:#fff1e8;border-radius:99px;padding:2px 8px;vertical-align:middle">Booth</span>':'')+(r.prayer_request?'<span>Prayer: '+esc(r.prayer_request.slice(0,60))+(r.prayer_request.length>60?'…':'')+'</span>':'')+'</div><span class="when">'+when(r.created_at)+'</span></div>';
   }).join('');
 }
 var regSrc='all';
