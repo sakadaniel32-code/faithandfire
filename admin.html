@@ -182,6 +182,7 @@ td a{color:var(--ember-deep);font-weight:600;text-decoration:underline;text-unde
     <section id="tab-ov">
       <div class="stats">
         <div class="stat"><b id="st-total">–</b><span>Registrations</span></div>
+        <div class="stat"><b id="st-booth">–</b><span>Booth signups</span></div>
         <div class="stat"><b id="st-wa">–</b><span>On WhatsApp group</span></div>
         <div class="stat"><b id="st-pray">–</b><span>Prayer requests</span></div>
         <div class="stat"><b id="st-testi">–</b><span>Testimonies live</span></div>
@@ -195,7 +196,8 @@ td a{color:var(--ember-deep);font-weight:600;text-decoration:underline;text-unde
       <div class="card">
         <h2 style="margin-bottom:14px">Registrations</h2>
         <div class="bar">
-          <input id="regSearch" type="text" placeholder="Search name, phone or prayer request…">
+          <input id="regSearch" type="text" placeholder="Search name, phone, email or prayer request…">
+          <button class="mini" id="regRefresh">Refresh</button>
           <button class="mini" id="csv">Download CSV</button>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px" id="regSrcBtns">
@@ -304,11 +306,14 @@ function openApp(){
   $('out').addEventListener('click',logout);
   loadAll();
 }
-function loadAll(){
+function loadRegs(){
   rpc('list_registrations',{p_passcode:PC}).then(function(res){
     if(res.ok){try{REGS=JSON.parse(res.t)||[]}catch(e){REGS=[]}renderRegs();renderFeed()}
     else{var m='';try{m=JSON.parse(res.t).message}catch(e){}say('regStatus',badPC(m)?'Wrong passcode. Sign out and back in.':m)}
   }).catch(function(){say('regStatus','Could not load registrations.')});
+}
+function loadAll(){
+  loadRegs();
   rpc('list_testimonies',{p_passcode:PC}).then(function(res){
     if(res.ok){try{TESTIS=JSON.parse(res.t)||[]}catch(e){TESTIS=[]}renderTestis()}
   }).catch(function(){});
@@ -323,6 +328,7 @@ function loadAll(){
 function anncCount(){$('anncCount').textContent=$('annc').value.length+' / 240'}
 function renderStats(){
   $('st-total').textContent=REGS.length;
+  var sb=$('st-booth');if(sb)sb.textContent=REGS.filter(function(r){return (r.source||'online')==='booth'}).length;
   $('st-wa').textContent=REGS.filter(function(r){return r.whatsapp_group===true}).length;
   $('st-pray').textContent=REGS.filter(function(r){return (r.prayer_request||'').trim()}).length;
   $('st-testi').textContent=TESTIS.filter(function(t){return t.approved}).length;
@@ -338,7 +344,7 @@ function renderFeed(){
   var el=$('feed');
   if(!REGS.length){el.innerHTML='<div class="row"><span class="empty">No registrations yet. New signups appear here the moment someone registers.</span></div>';return}
   el.innerHTML=REGS.slice(0,5).map(function(r){
-    return '<div class="row"><div class="who"><b>'+esc(r.full_name)+'</b>'+(r.prayer_request?'<span>Prayer: '+esc(r.prayer_request.slice(0,60))+(r.prayer_request.length>60?'…':'')+'</span>':'')+'</div><span class="when">'+when(r.created_at)+'</span></div>';
+    return '<div class="row"><div class="who"><b>'+esc(r.full_name)+'</b>'+((r.source||'online')==='booth'?' <span style="font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e6480f;background:#fff1e8;border-radius:99px;padding:2px 8px;vertical-align:middle">Booth</span>':'')+'+(r.prayer_request?'<span>Prayer: '+esc(r.prayer_request.slice(0,60))+(r.prayer_request.length>60?'…':'')+'</span>':'')+'</div><span class="when">'+when(r.created_at)+'</span></div>';
   }).join('');
 }
 var regSrc='all';
@@ -347,7 +353,7 @@ function regFiltered(){
   var rows=REGS;
   if(regSrc!=='all')rows=rows.filter(function(r){return (r.source||'online')===regSrc});
   if(!q)return rows;
-  return rows.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
+  return rows.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
 }
 function renderRegs(){
   renderStats();
@@ -390,6 +396,8 @@ function act(name,body,statusId,done){
 $('go').addEventListener('click',login);
 $('pc').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
 $('regSearch').addEventListener('input',renderRegs);
+$('regRefresh').addEventListener('click',function(){loadRegs()});
+setInterval(function(){if(!document.hidden&&PC)loadRegs()},60000);
 $('regSrcBtns').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;regSrc=b.dataset.src;[].forEach.call($('regSrcBtns').children,function(n){n.style.outline=n===b?'2px solid #ff5a1f':''});renderRegs();});
 $('csv').addEventListener('click',csv);
 $('refresh').addEventListener('click',loadAll);
