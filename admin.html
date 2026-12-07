@@ -222,6 +222,7 @@ td a{color:var(--ember-deep);font-weight:600;text-decoration:underline;text-unde
           <button class="mini" id="boothCsv">Download CSV</button>
         </div>
         <span class="count" id="boothCount" style="display:block;margin-bottom:10px"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="boothDays"></div>
         <div class="table-scroll">
           <table>
             <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Nights</th><th>First time</th><th>Member</th><th>Join ministry</th><th>Channel</th><th>WhatsApp</th><th>Prayer request</th><th>Testimony</th><th>Registered</th></tr></thead>
@@ -369,15 +370,22 @@ function regFiltered(){
   return REGS.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
 }
 function boothRowsAll(){return REGS.filter(function(r){return (r.source||'online')==='booth'})}
+var boothDay='all';
+function boothDayKey(r){var d=new Date(new Date(r.created_at).getTime()+3600000);return d.toISOString().slice(0,10)}
+function dayLabel(k){var d=new Date(k+'T12:00:00Z');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}
 function boothFiltered(){
   var q=($('boothSearch').value||'').toLowerCase();
   var rows=boothRowsAll();
+  if(boothDay!=='all')rows=rows.filter(function(r){return boothDayKey(r)===boothDay});
   if(q)rows=rows.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
   if($('boothSort').value==='old')rows=rows.slice().reverse();
   return rows;
 }
 function renderBooth(){
   renderStats();
+  var all=boothRowsAll(),byDay={};all.forEach(function(r){var k=boothDayKey(r);byDay[k]=(byDay[k]||0)+1});
+  var days=Object.keys(byDay).sort();
+  $('boothDays').innerHTML='<button class="mini" data-day="all" style="outline:'+(boothDay==='all'?'2px solid #ff5a1f':'none')+'">All days ('+all.length+')</button>'+days.map(function(k){return '<button class="mini" data-day="'+k+'" style="outline:'+(boothDay===k?'2px solid #ff5a1f':'none')+'">'+dayLabel(k)+' ('+byDay[k]+')</button>'}).join('');
   var rows=boothFiltered(), el=$('boothBody');
   $('boothCount').textContent=rows.length+(rows.length===1?' person':' people');
   if(!rows.length){el.innerHTML='<tr><td colspan="13" class="empty" style="border:none;padding:18px 12px">No booth registrations yet.</td></tr>';return}
@@ -443,6 +451,7 @@ $('regRefresh').addEventListener('click',function(){loadRegs()});
 setInterval(function(){if(!document.hidden&&PC)loadRegs()},60000);
 $('boothSearch').addEventListener('input',renderBooth);
 $('boothSort').addEventListener('change',renderBooth);
+$('boothDays').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;boothDay=b.dataset.day;renderBooth()});
 $('boothRefresh').addEventListener('click',function(){loadRegs()});
 $('boothCsv').addEventListener('click',boothCsv);
 $('csv').addEventListener('click',csv);
