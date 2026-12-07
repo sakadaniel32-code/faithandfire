@@ -217,6 +217,7 @@ td a{color:var(--ember-deep);font-weight:600;text-decoration:underline;text-unde
         <h2 style="margin-bottom:14px">Booth registrations</h2>
         <div class="bar">
           <input id="boothSearch" type="text" placeholder="Search name, phone, email or prayer request…">
+          <select id="boothSort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
           <button class="mini" id="boothRefresh">Refresh</button>
           <button class="mini" id="boothCsv">Download CSV</button>
         </div>
@@ -371,8 +372,9 @@ function boothRowsAll(){return REGS.filter(function(r){return (r.source||'online
 function boothFiltered(){
   var q=($('boothSearch').value||'').toLowerCase();
   var rows=boothRowsAll();
-  if(!q)return rows;
-  return rows.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
+  if(q)rows=rows.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
+  if($('boothSort').value==='old')rows=rows.slice().reverse();
+  return rows;
 }
 function renderBooth(){
   renderStats();
@@ -440,6 +442,7 @@ $('regSearch').addEventListener('input',renderRegs);
 $('regRefresh').addEventListener('click',function(){loadRegs()});
 setInterval(function(){if(!document.hidden&&PC)loadRegs()},60000);
 $('boothSearch').addEventListener('input',renderBooth);
+$('boothSort').addEventListener('change',renderBooth);
 $('boothRefresh').addEventListener('click',function(){loadRegs()});
 $('boothCsv').addEventListener('click',boothCsv);
 $('csv').addEventListener('click',csv);
