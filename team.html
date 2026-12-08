@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Registration list · Faith &amp; Fire Crusade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--ink:#161311;--muted:#6f665e;--line:#eadfd2;--ember:#ff5a1f;--ember-deep:#e6480f;--gold:#ffb347;--soft:#f7f1e9;--topbar:60px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(255,90,31,.18)}
+
+/* ---- top bar ---- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(10,8,6,.97);display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.09);height:var(--topbar)}
+.topbar img{width:min(36vw,140px);height:auto;display:block}
+.topbar .right{display:flex;align-items:center;gap:12px}
+.topbar span{color:#ffb347;font-weight:700;font-size:.72rem;letter-spacing:.14em}
+.topbar button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.18s}
+.topbar button:hover{border-color:#fff}
+
+/* ---- page shell ---- */
+.wrap{max-width:840px;margin:0 auto;padding:24px 18px 90px}
+.pagehead h1{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+.pagehead .sub{color:var(--muted);font-size:.88rem;margin-top:5px}
+.sub{color:var(--muted);font-size:.9rem;line-height:1.55}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:0 12px 30px rgba(22,19,17,.05);margin-bottom:16px}
+label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.02em;margin:16px 0 7px;color:#3d3730}
+label:first-of-type{margin-top:0}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;font:inherit;font-size:1rem;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+input:focus,textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,90,31,.14)}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+button{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:14px 28px;background:var(--ink);color:#fff;transition:transform .12s, box-shadow .18s, background .18s}
+button:active{transform:scale(.97)}
+button.ember{background:linear-gradient(135deg,var(--ember),var(--ember-deep));box-shadow:0 8px 20px rgba(255,90,31,.28)}
+button.ember:hover{box-shadow:0 10px 24px rgba(255,90,31,.4)}
+button.mini{padding:9px 15px;font-size:.78rem;background:none;border:1.5px solid var(--line);color:var(--muted);border-radius:999px;font-weight:600;min-height:38px}
+button.mini:hover{border-color:var(--ember);color:var(--ember)}
+button.upbtn{border-color:var(--ember);color:var(--ember-deep)}
+button.upbtn:hover{background:var(--ember);color:#fff}
+button.togbtn{border-color:#d9a53f;color:#9a6b12}
+button.togbtn:hover{border-color:#9a6b12;background:#fdf6e8;color:#9a6b12}
+button.delbtn{border-color:#e7b7ab;color:#b3400f}
+button.delbtn:hover{border-color:#b3400f;background:#fdf0e9;color:#b3400f}
+button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+
+/* ---- status pills ---- */
+.status:empty{display:none}
+.status{margin-top:14px;font-size:.85rem;min-height:1.2em;display:inline-flex;align-items:flex-start;gap:8px;padding:10px 15px;border-radius:12px;line-height:1.4}
+.status.ok{background:#edf6ee;color:#1d7a3e}
+.status.err{background:#fdf0e9;color:#c2410c}
+.status.ok::before{content:'✓';font-weight:700}
+.status.err::before{content:'!';font-weight:700}
+
+/* ---- tabs ---- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;margin:0 -2px 18px;position:sticky;top:calc(var(--topbar) + 6px);background:linear-gradient(var(--bg) 78%,rgba(255,253,248,0));z-index:50;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:11px 18px;font-size:.87rem;font-weight:600;white-space:nowrap}
+.tab svg{width:15px;height:15px;flex:none;opacity:.85}
+.tab:hover{border-color:#c9bcb0;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 6px 16px rgba(22,19,17,.18)}
+.tab.on svg{opacity:1}
+
+/* ---- overview ---- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;left:18px;right:auto;bottom:14px;width:26px;height:4px;border-radius:99px;background:var(--ember)}
+.stat:nth-child(2)::after{background:var(--gold)}
+.stat:nth-child(3)::after{background:#c9bcb0}
+.stat:nth-child(4)::after{background:#1d7a3e}
+.stat b{display:block;font-size:2.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
+.stat span{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 10px}
+h2{font-size:1.02rem;font-weight:700}
+.feed{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+.feed .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.88rem;align-items:baseline}
+.feed .row:last-child{border-bottom:none}
+.feed .who b{display:block;font-size:.92rem}
+.feed .who span{color:var(--muted);font-size:.8rem}
+.feed .when{color:var(--muted);font-size:.74rem;white-space:nowrap}
+
+/* ---- registrations ---- */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1;min-width:180px}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th{background:var(--soft);text-align:left;padding:11px 14px;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+td.pr{min-width:180px;line-height:1.5}
+td a{color:var(--ember-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.count{font-size:.78rem;color:var(--muted);font-weight:600}
+.empty{color:var(--muted);font-size:.85rem}
+
+/* ---- testimonies ---- */
+.trow{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;background:#fff}
+.trow p{font-size:.9rem;line-height:1.55;margin-bottom:8px}
+.trow .who{font-size:.75rem;color:var(--muted)}
+.trow.hidden-row{opacity:.55;background:var(--soft)}
+.trow .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.count-hint{font-size:.74rem;color:var(--muted);text-align:right;margin-top:5px}
+
+/* ---- photos ---- */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:10px;background:#fff}
+.pcard img{width:100%;height:120px;object-fit:cover;border-radius:12px;background:var(--soft)}
+.pcard .pl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;font-size:.8rem;font-weight:600;min-height:20px}
+.pcard .pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovb{font-style:normal;font-size:.6rem;color:#1d7a3e;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#edf6ee;border-radius:999px;padding:3px 8px;flex:none}
+.pcard .btns{display:flex;gap:6px;margin-top:9px}
+.pcard .btns button{padding:8px 12px;font-size:.74rem;border-radius:999px;flex:1}
+
+/* ---- shirt offer ---- */
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0}
+.chk input{width:19px;height:19px;accent-color:var(--ember)}
+.chk label{margin:0;font-size:.9rem}
+.simgrow{display:flex;gap:12px;align-items:center;margin-top:2px}
+.simgrow img{width:110px;height:110px;object-fit:cover;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+
+/* ---- gate ---- */
+.gate-wrap{display:flex;justify-content:center;padding-top:8vh}
+.gate-card{max-width:420px;width:100%;text-align:left;padding:30px 26px}
+.gate-card h1{font-size:1.4rem;margin-bottom:4px}
+.gate-card .sub{margin-bottom:18px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}.tabs{flex-wrap:wrap}}
+
+/* ---- phones: registrations become cards ---- */
+@media(max-width:639px){
+ .table-scroll{border:none;background:none;overflow:visible}
+ table,tbody,tr,td{display:block;width:100%}
+ thead{display:none}
+ tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(22,19,17,.04)}
+ td{border:none;padding:5px 0;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+ td:first-child{display:none}
+ td::before{content:attr(data-label);color:var(--muted);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;flex:none}
+ td.pr{display:block}
+ td.pr::before{display:block;margin-bottom:3px}
+ td b{font-size:.95rem}
+ .stat b{font-size:1.7rem}
+ .card{padding:20px 16px}
+ .tab{padding:11px 15px}
+}
+
+/* ---- team page ---- */
+@media (max-width:640px){
+  .bar input{min-width:140px}
+  th,td{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><img src="assets/brand/logo.png" alt="The Watchmen Prayer Network International"><div class="right" id="topRight"></div></header>
+<main class="wrap">
+  <section id="gate" class="card" style="display:none">
+    <h1>Registration team</h1>
+    <p class="sub">View the live registrations list for the Faith &amp; Fire Crusade. Read-only.</p>
+    <label for="pc">Passcode</label>
+    <input id="pc" type="text" placeholder="Team passcode" autocomplete="off">
+    <div style="margin-top:18px"><button class="ember" id="go">Open list</button></div>
+    <div class="status" id="gateStatus" role="status"></div>
+  </section>
+  <section id="app" style="display:none">
+    <div class="pagehead">
+      <h1>Registration list</h1>
+      <p class="sub">Faith &amp; Fire Crusade · Sun Dec 6 – Tue Dec 8 · 4:30pm daily · Abraka</p>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <div class="bar">
+        <input id="q" placeholder="Search name, phone, email…">
+        <select id="sort" class="mini" style="border-radius:14px">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+        <button class="mini" id="refresh">Refresh</button>
+      </div>
+      <span class="count" id="count" style="display:block;margin-bottom:10px"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="days"></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Channel</th><th>Nights</th><th>Registered</th></tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </div>
+      <div class="status" id="listStatus" role="status"></div>
+    </div>
+  </section>
+</main>
+<script>
+
+var SB='https://wyffeifapgjyndsickzw.supabase.co/rest/v1';
+var K='sb_publishable_-l_aiV-1dwtGWg9wmm3vig_72yl4HgL';
+var $=function(id){return document.getElementById(id)};
+function esc(t){return (t||'').replace(/[\u0026<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function H(){return {'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'}}
+function say(id,msg,ok){var el=$(id);el.textContent=msg;el.className='status '+(ok?'ok':'err')}
+function rpc(name,body){return fetch(SB+'/rpc/'+name,{method:'POST',headers:H(),body:JSON.stringify(body)}).then(function(r){return r.text().then(function(t){return {ok:r.ok,t:t}})})}
+function badPC(t){return /bad passcode/i.test(t||'')}
+function when(iso){var d=new Date(iso);return d?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}
+var PC=null,REGS=[],daySel='all';
+
+function login(){
+  var v=$('pc').value.trim(); if(!v){say('gateStatus','Enter your passcode.');return}
+  say('gateStatus','Opening…',true);
+  rpc('list_registrations_team',{p_passcode:v}).then(function(res){
+    if(res.ok){PC=v;sessionStorage.setItem('ffTeam',PC);openApp()}
+    else{var m='Wrong passcode.';try{m=JSON.parse(res.t).message}catch(e){}say('gateStatus',badPC(m)?'Wrong passcode.':m)}
+  }).catch(function(){say('gateStatus','Could not reach the server. Check your connection.')});
+}
+function logout(){sessionStorage.removeItem('ffTeam');location.reload()}
+function openApp(){
+  $('gate').style.display='none';$('app').style.display='block';
+  $('topRight').innerHTML='<span>TEAM</span><button id="out">Sign out</button>';
+  $('out').addEventListener('click',logout);
+  load();
+}
+function load(){
+  say('listStatus','Loading…',true);
+  rpc('list_registrations_team',{p_passcode:PC}).then(function(res){
+    if(res.ok){try{REGS=JSON.parse(res.t)||[]}catch(e){REGS=[]}say('listStatus','');render()}
+    else{var m='';try{m=JSON.parse(res.t).message}catch(e){}say('listStatus',badPC(m)?'Wrong passcode. Sign out and back in.':m)}
+  }).catch(function(){say('listStatus','Could not load the list.')});
+}
+function dayKey(r){var d=new Date(new Date(r.created_at).getTime()+3600000);return d.toISOString().slice(0,10)}
+function dayLabel(k){var d=new Date(k+'T12:00:00Z');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}
+function filtered(){
+  var q=($('q').value||'').toLowerCase();
+  var rows=REGS;
+  if(daySel!=='all')rows=rows.filter(function(r){return dayKey(r)===daySel});
+  if(q)rows=rows.filter(function(r){return ((r.full_name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.prayer_request||'')).toLowerCase().indexOf(q)>-1});
+  if($('sort').value==='old')rows=rows.slice().reverse();
+  return rows;
+}
+function render(){
+  var byDay={};REGS.forEach(function(r){var k=dayKey(r);byDay[k]=(byDay[k]||0)+1});
+  var days=Object.keys(byDay).sort();
+  $('days').innerHTML='<button class="mini" data-day="all" style="outline:'+(daySel==='all'?'2px solid #ff5a1f':'none')+'">All days ('+REGS.length+')</button>'+days.map(function(k){return '<button class="mini" data-day="'+k+'" style="outline:'+(daySel===k?'2px solid #ff5a1f':'none')+'">'+dayLabel(k)+' ('+byDay[k]+')</button>'}).join('');
+  var rows=filtered(), el=$('body');
+  $('count').textContent=rows.length+(rows.length===1?' person':' people');
+  if(!rows.length){el.innerHTML='<tr><td colspan="6" class="empty" style="border:none;padding:18px 12px">'+(REGS.length?'No match for that search.':'No registrations yet.')+'</td></tr>';return}
+  el.innerHTML=rows.map(function(r,i){
+    var nights=Array.isArray(r.nights_attending)?r.nights_attending.join(', '):(r.nights_attending||'—');
+    var ch=(r.source||'online')==='booth'?'Booth':'Online';
+    return '<tr><td>'+(i+1)+'</td><td data-label="Name"><b>'+esc(r.full_name)+'</b></td><td data-label="Phone"><a href="tel:'+(r.phone||'').replace(/[^\d+]/g,'')+'">'+esc(r.phone)+'</a></td><td data-label="Channel">'+esc(ch)+'</td><td data-label="Nights">'+esc(nights)+'</td><td data-label="Registered">'+when(r.created_at)+'</td></tr>';
+  }).join('');
+}
+$('go').addEventListener('click',login);
+$('pc').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+$('q').addEventListener('input',render);
+$('sort').addEventListener('change',render);
+$('refresh').addEventListener('click',load);
+$('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;daySel=b.dataset.day;render()});
+setInterval(function(){if(!document.hidden&&PC)load()},60000);
+var saved=null;try{saved=sessionStorage.getItem('ffTeam')}catch(e){}
+if(saved){PC=saved;$('gate').style.display='none';openApp()}else{$('gate').style.display='block'}
+</script>
+</body>
+</html>
